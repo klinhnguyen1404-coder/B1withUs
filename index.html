@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 English Passport – Tự luyện Nghe, Nói, Đọc, Viết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--ink:#14213d;--sky:#e8eff7;--card:#fff;--line:#d3dce8;--blue:#2457c5;--stamp:#c8312b;--ok:#16794a;--okbg:#e4f4ec;--no:#a52a24;--nobg:#fbe9e7;--mark:#ffe58a}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eefc;--sky:#0f1729;--card:#18223a;--line:#2c3a5a;--blue:#7ea4ff;--stamp:#ff7a70;--ok:#7be0ac;--okbg:#14352a;--no:#ff9c94;--nobg:#3b1b19;--mark:#6b5a10}}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--sky);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.btn{background:var(--blue);color:#fff;font-weight:600;padding:.65rem 1.25rem;border-radius:10px}
+.btn:hover{filter:brightness(1.1)}.btn.alt{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.tab{padding:.55rem .9rem;border-radius:10px;font-weight:600;border:1.5px solid transparent;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--sky)}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt{display:flex;gap:.6rem;align-items:center;padding:.55rem .75rem;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.fb{margin-top:.6rem;padding:.65rem .8rem;border-radius:10px;font-size:.9rem}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+mark.ev{background:var(--mark);color:inherit;padding:1px 3px;border-radius:4px}
+.stamp{border:2.5px solid var(--stamp);color:var(--stamp);border-radius:10px;padding:.15rem .6rem;font-weight:800;transform:rotate(-6deg);display:inline-block}
+.stamp.off{opacity:.25;filter:grayscale(1)}
+.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="min-h-screen">
+<header style="background:var(--ink);color:var(--sky)">
+  <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-extrabold">B1 English Passport</h1>
+      <p class="text-sm opacity-80">Luyện 4 kỹ năng theo chuẩn B1 (PET). Hoàn thành mỗi kỹ năng để đóng dấu.</p>
+    </div>
+    <div id="stamps" class="flex gap-3 flex-wrap" aria-label="Dấu hoàn thành"></div>
+  </div>
+</header>
+
+<nav class="max-w-5xl mx-auto px-4 mt-5 flex gap-2 flex-wrap" role="tablist" aria-label="Kỹ năng">
+  <button class="tab" role="tab" data-tab="listening">Nghe</button>
+  <button class="tab" role="tab" data-tab="reading">Đọc</button>
+  <button class="tab" role="tab" data-tab="writing">Viết</button>
+  <button class="tab" role="tab" data-tab="speaking">Nói</button>
+</nav>
+
+<main class="max-w-5xl mx-auto px-4 py-5">
+
+<!-- LISTENING -->
+<section id="listening" class="card p-5 space-y-5">
+  <h2 class="text-xl font-extrabold">Nghe hiểu: Cycling Club Announcement</h2>
+  <div class="flex flex-wrap items-center gap-3 p-3 rounded-lg" style="background:var(--sky)">
+    <button class="btn" id="play-normal">▶ Nghe bài (tốc độ thường)</button>
+    <button class="btn alt" id="play-slow">Nghe chậm</button>
+    <button class="btn alt" id="stop-audio">Dừng</button>
+    <p class="text-sm w-full opacity-80">Bài nghe được đọc bằng giọng tiếng Anh của trình duyệt (Chrome, Edge, Safari). Nghe 2 lần rồi mới làm bài.</p>
+  </div>
+  <audio id="real-audio" controls class="w-full hidden"></audio>
+  <div id="listening-qs" class="space-y-4"></div>
+  <div id="listening-script" class="hidden p-3 rounded-lg text-sm leading-relaxed" style="background:var(--sky)"></div>
+  <div class="flex items-center gap-4"><button class="btn" data-grade="listening">Nộp bài và xem giải thích</button><span id="score-listening" class="font-semibold"></span></div>
+</section>
+
+<!-- READING -->
+<section id="reading" class="hidden">
+  <div class="grid lg:grid-cols-2 gap-5">
+    <div class="card p-5 h-fit">
+      <h2 class="text-xl font-extrabold mb-3">Đọc hiểu: Teenagers in the Kitchen</h2>
+      <div id="passage" class="space-y-3 leading-relaxed"></div>
+    </div>
+    <div class="card p-5 space-y-4">
+      <div id="reading-qs" class="space-y-4"></div>
+      <div class="flex items-center gap-4"><button class="btn" data-grade="reading">Chấm bài và tô dẫn chứng</button><span id="score-reading" class="font-semibold"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing" class="hidden card p-5 space-y-4">
+  <h2 class="text-xl font-extrabold">Viết email (khoảng 80–100 từ)</h2>
+  <div class="p-3 rounded-lg" style="background:var(--sky)">
+    <p class="font-semibold mb-1">Đề bài</p>
+    <p>Write an email to your English friend Pat (about 80–100 words). Tell Pat about a memorable trip you have taken, say what you liked best and why, and suggest planning a trip together next summer.</p>
+  </div>
+  <textarea id="writing-input" rows="6" class="w-full p-3 rounded-lg text-base" style="background:var(--card);border:1px solid var(--line);color:var(--ink)" placeholder="Hi Pat, ..."></textarea>
+  <div class="flex justify-between text-sm opacity-80"><span>Mục tiêu: khoảng 80–100 từ</span><span id="word-count">0 từ</span></div>
+  <div class="flex flex-wrap gap-3"><button class="btn" id="check-writing">Kiểm tra bài viết</button><button class="btn alt" id="sample-writing">Xem bài mẫu</button></div>
+  <div id="writing-feedback" class="hidden"></div>
+</section>
+
+<!-- SPEAKING -->
+<section id="speaking" class="hidden card p-5 space-y-4">
+  <h2 class="text-xl font-extrabold">Luyện nói</h2>
+  <div class="p-4 rounded-lg" style="background:var(--sky)">
+    <p class="text-sm opacity-80">Câu hỏi <span id="sp-num">1</span>/3</p>
+    <p id="sp-q" class="text-xl font-semibold mt-1"></p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <button class="btn alt" id="sp-listen">Nghe câu hỏi</button>
+      <button class="btn alt" id="sp-next">Câu tiếp theo</button>
+    </div>
+  </div>
+  <div class="flex flex-col items-center gap-3 p-6 rounded-xl" style="border:2px dashed var(--line)">
+    <button id="rec" class="btn" style="padding:.9rem 1.8rem">🎤 Bấm để nói</button>
+    <p id="rec-status" class="text-sm opacity-80" role="status">Trả lời bằng tiếng Anh, 2–4 câu, có nêu lý do.</p>
+  </div>
+  <div id="sp-result" class="hidden space-y-3">
+    <div class="p-3 rounded-lg" style="background:var(--sky)"><p class="text-sm font-semibold">Bạn đã nói</p><p id="stt" class="italic"></p></div>
+    <div id="sp-eval"></div>
+    <p class="text-sm"><strong>Câu mẫu:</strong> <span id="sp-model"></span> <button class="underline" style="color:var(--blue)" id="sp-model-play">Nghe</button></p>
+  </div>
+</section>
+
+</main>
+<footer class="max-w-5xl mx-auto px-4 pb-8 text-sm opacity-70">Tiến độ được lưu trong trình duyệt của bạn. Chỉnh nội dung bài tập ở phần <code>DATA</code> trong file index.html.</footer>
+
+<script>
+/* ============ DATA (B1): sửa nội dung bài tập tại đây ============ */
+const DATA={
+ listening:{
+  audio:"", /* Điền đường dẫn mp3, ví dụ "audio/lesson1.mp3". Để trống = dùng giọng đọc của trình duyệt */
+  script:"Hello everyone, and welcome to the Green Valley Cycling Club. My name is Daniel, and I'm going to explain the plans for this Saturday. We were going to ride to the lake, but because the forecast says heavy rain in the afternoon, we have decided to go to the forest park instead. We'll meet at the sports centre at nine o'clock, not at eight, because the bike shop opens late on Saturdays. The ride is about twenty kilometres, so please bring plenty of water and a packed lunch. Helmets are compulsory, although you don't need to bring lights. If you can't come, please email me before Thursday, because we need to book the café for the group. The cost is six pounds per person, which includes a hot drink at the end.",
+  qs:[
+   {q:"Why has the club changed the destination?",o:["The lake is closed.","Bad weather is expected.","The bikes need repairing."],a:1,why:"Bài nghe nói dự báo có mưa lớn vào buổi chiều (heavy rain in the afternoon) nên đổi sang công viên rừng.",ev:"because the forecast says heavy rain in the afternoon"},
+   {q:"What time will the group meet?",o:["8:00","9:00","9:30"],a:1,why:"Giờ gặp là nine o'clock, không phải eight vì cửa hàng xe đạp mở muộn vào thứ Bảy.",ev:"We'll meet at the sports centre at nine o'clock"},
+   {q:"What should members bring?",o:["Lights for their bikes","Water and food","Money for the café"],a:1,why:"Daniel dặn mang nhiều nước và bữa trưa đóng gói. Đèn xe thì không cần (you don't need to bring lights).",ev:"please bring plenty of water and a packed lunch"},
+   {q:"What should members do if they can't come?",o:["Phone the bike shop","Email Daniel before Thursday","Pay six pounds anyway"],a:1,why:"Họ cần gửi email trước thứ Năm vì câu lạc bộ phải đặt quán cà phê cho cả nhóm.",ev:"please email me before Thursday"},
+   {q:"How much does the trip cost per person?",t:["six pounds","6 pounds","£6","6","six pounds per person"],why:"Chi phí là six pounds per person, đã gồm một đồ uống nóng. Chấp nhận: six pounds / 6 pounds / £6.",ev:"The cost is six pounds per person"},
+   {q:"How far is the ride?",t:["twenty kilometres","20 kilometres","20 km","twenty kilometers","20 kilometers","about twenty kilometres","about 20 kilometres","about 20 km"],why:"Quãng đường khoảng twenty kilometres (20 km).",ev:"The ride is about twenty kilometres"}
+  ]},
+ reading:{
+  passage:[
+   [["Ten years ago, few teenagers were interested in cooking.",0]," Most of them preferred to buy fast food or let their parents prepare the meals. Today, however, things have changed."],
+   [["According to a recent survey, almost half of British teenagers now cook at least once a week.",1]," Many say they were inspired by cooking programmes and videos on social media. ",["Sixteen-year-old Maya, for example, started making pasta dishes after watching a famous chef online.",2]],
+   ["Cooking is not only fun, but it can also save money. ",["Maya says she spends less on lunches because she takes homemade meals to school.",3]," However, not everyone finds it easy. ",["Her friend Ben admits that he often burns the food, although he is slowly getting better.",4]]
+  ],
+  qs:[
+   {q:"What was different about teenagers ten years ago?",o:["They cooked every day.","They were not very interested in cooking.","They watched cooking programmes."],a:1,why:"Câu đầu: few teenagers were interested in cooking (rất ít thiếu niên quan tâm đến nấu ăn)."},
+   {q:"How often do almost half of British teenagers cook, according to the survey?",o:["Every day","At least once a week","Only at weekends"],a:1,why:"Khảo sát cho thấy gần một nửa thiếu niên Anh nấu ăn ít nhất một lần mỗi tuần."},
+   {q:"What inspired Maya to start cooking?",o:["Her parents","A famous chef online","A school lesson"],a:1,why:"Maya bắt đầu nấu mì ống sau khi xem một đầu bếp nổi tiếng trên mạng."},
+   {q:"What does Maya take to school?",t:["homemade meals","homemade food","home-made meals","meals from home","homemade lunches"],why:"Maya mang các bữa ăn tự nấu (homemade meals) đến trường nên tiêu ít tiền ăn trưa hơn."},
+   {q:"What problem does Ben have?",t:["he burns the food","he often burns the food","he burns food","burning food","he burns his food"],why:"Ben thường làm cháy đồ ăn (often burns the food), dù đang tiến bộ dần."}
+  ]},
+ writing:{
+  sample:"Hi Pat, I hope you are well. Last summer I went to Da Nang with my family, and it was the best trip I have ever had. We stayed in a small hotel near the beach, and every morning we went swimming before breakfast. I loved the food most because the seafood was fresh and delicious. However, it rained on the last day, so we visited a museum instead. Why don't we plan a trip together next summer? We could travel to Hue or Ha Long Bay. Let me know what you think. Best wishes, Linh"
+ },
+ speaking:[
+  {q:"Describe a memorable trip you have taken. Where did you go, and why was it special?",k:["went","visited","trip","holiday","because","remember","special","travel","was"],m:"Last year I went to Hue with my family. It was special because we visited old palaces and tried delicious local food. I will never forget the beautiful river at sunset."},
+  {q:"Do you prefer studying alone or with friends? Give reasons.",k:["prefer","because","alone","friends","better","think","reason"],m:"I prefer studying with friends because we can help each other when something is difficult. However, I sometimes study alone when I need to concentrate."},
+  {q:"What are you going to do after you finish school?",k:["going to","want","plan","hope","university","job","study","would like","after"],m:"After I finish school, I am going to study at university because I would like to become an engineer. I also hope to travel abroad one day."}
+ ]
+};
+/* ============ Tiện ích ============ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L=['A','B','C','D'];
+const store={get(){try{return JSON.parse(localStorage.getItem('b1p'))||{}}catch(e){return{}}},set(k,v){try{const d=this.get();d[k]=v;localStorage.setItem('b1p',JSON.stringify(d))}catch(e){}}};
+const SK={listening:'Nghe',reading:'Đọc',writing:'Viết',speaking:'Nói'};
+function renderStamps(){const d=store.get();$('#stamps').innerHTML=Object.keys(SK).map(k=>`<span class="stamp ${d[k]?'':'off'}">${SK[k]}${d[k]?' ✓':''}</span>`).join('')}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function mcq(id,qs){return qs.map((x,i)=>`<fieldset class="p-3 rounded-lg" style="border:1px solid var(--line)"><legend class="font-semibold px-1">${i+1}. ${x.q}${x.t?' <span class="text-xs font-normal opacity-70">(tự luận ngắn)</span>':''}</legend><div class="space-y-2 mt-1">${x.t?`<input type="text" name="${id}${i}" autocomplete="off" class="w-full p-2 rounded-lg" style="background:var(--card);border:1px solid var(--line);color:var(--ink)" placeholder="Viết 1–4 từ bằng tiếng Anh">`:x.o.map((t,j)=>`<label class="opt"><input type="radio" name="${id}${i}" value="${j}"><span>${L[j]}) ${t}</span></label>`).join('')}</div><div id="fb-${id}${i}" class="fb hidden"></div></fieldset>`).join('')}
+function grade(id,qs){let n=0;qs.forEach((x,i)=>{const f=$(`#fb-${id}${i}`);let ok,ans,given;
+ if(x.t){given=(document.querySelector(`input[name="${id}${i}"]`).value||'').trim().toLowerCase().replace(/[.!,]/g,'');ok=!!given&&x.t.includes(given);ans=x.t[0]}
+ else{const c=document.querySelector(`input[name="${id}${i}"]:checked`);given=c;ok=!!c&&+c.value===x.a;ans=`${L[x.a]}) ${x.o[x.a]}`}
+ if(ok)n++;f.className='fb '+(ok?'ok':'no');
+ f.innerHTML=(ok?'<strong>Chính xác!</strong> ':`<strong>${given?'Chưa đúng.':'Bạn chưa trả lời.'}</strong> Đáp án: ${ans}. `)+`<br>${x.why}`});
+ $('#score-'+id).textContent=`Điểm: ${n}/${qs.length}`;if(n>=Math.ceil(qs.length*.7)){store.set(id,1);renderStamps()}return n}
+/* ============ Tabs ============ */
+function show(t){Object.keys(SK).forEach(k=>{$('#'+k).classList.toggle('hidden',k!==t)});$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));location.hash=t}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+/* ============ Listening (Text-to-Speech) ============ */
+$('#listening-qs').innerHTML=mcq('listening',DATA.listening.qs);
+function speak(text,rate=.9){if(!('speechSynthesis' in window)){alert('Trình duyệt không hỗ trợ đọc văn bản. Hãy dùng Chrome, Edge hoặc Safari.');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;speechSynthesis.speak(u)}
+$('#play-normal').onclick=()=>speak(DATA.listening.script,.9);
+$('#play-slow').onclick=()=>speak(DATA.listening.script,.65);
+$('#stop-audio').onclick=()=>speechSynthesis.cancel();
+if(DATA.listening.audio){const a=$('#real-audio');a.src=DATA.listening.audio;a.classList.remove('hidden')}
+document.querySelector('[data-grade=listening]').onclick=()=>{grade('listening',DATA.listening.qs);let h=esc(DATA.listening.script);DATA.listening.qs.forEach(q=>{const e=esc(q.ev);h=h.replace(e,`<mark class="ev">${e}</mark>`)});const t=$('#listening-script');t.innerHTML='<p class="font-semibold mb-1">Transcript (đoạn tô vàng là dẫn chứng)</p>'+h;t.classList.remove('hidden')};
+/* ============ Reading ============ */
+$('#passage').innerHTML=DATA.reading.passage.map(p=>'<p>'+p.map(s=>typeof s==='string'?s:`<span id="ev${s[1]}">${s[0]}</span>`).join('')+'</p>').join('');
+$('#reading-qs').innerHTML=mcq('reading',DATA.reading.qs);
+document.querySelector('[data-grade=reading]').onclick=()=>{grade('reading',DATA.reading.qs);DATA.reading.qs.forEach((_,i)=>{const e=$('#ev'+i);if(e){const m=document.createElement('mark');m.className='ev';m.innerHTML=e.innerHTML;e.replaceChildren(m)}})};
+/* ============ Writing ============ */
+const wi=$('#writing-input');const wc=t=>t.trim().split(/\s+/).filter(Boolean).length;
+wi.oninput=()=>$('#word-count').textContent=wc(wi.value)+' từ';
+$('#check-writing').onclick=()=>{
+ const t=wi.value,n=wc(t),low=t.toLowerCase();
+ const checks=[
+  [n>=75&&n<=110,`Độ dài ${n} từ (cần khoảng 80–100)`],
+  [/\b(hi|hello|dear)\b/.test(low),'Có lời chào (Hi Pat / Dear Pat)'],
+  [/\b(went|was|were|had|saw|ate|took|met|stayed|visited|enjoyed|loved|travelled|traveled|walked|\w+ed)\b/.test(low),'Dùng thì quá khứ để kể về chuyến đi'],
+  [/\b(because|since|so)\b/.test(low),'Nêu lý do (because, since, so)'],
+  [/\b(however|although|but|finally|also|while|when|after that|then)\b/.test(low),'Dùng từ nối (however, although, but, finally...)'],
+  [/(why don't we|let's|shall we|how about|we could|would you like|we should|what about)/.test(low),'Có lời đề nghị cùng đi (Why don\'t we..., We could...)'],
+  [t.trim().length>0&&!/(^|[\s,.!?])i(\s|'|[,.!?])/.test(t),'Viết hoa đại từ "I"'],
+  [/^[A-Z]/.test(t.trim())&&/[.!?]\s*$|[.!?]\s+\S+\s*$/.test(t.trim()),'Viết hoa đầu câu và có dấu câu']
+ ];
+ const ok=checks.filter(c=>c[0]).length,f=$('#writing-feedback');f.classList.remove('hidden');
+ f.innerHTML=`<div class="card p-4"><p class="font-bold mb-2">Đạt ${ok}/${checks.length} tiêu chí</p><ul class="space-y-1 text-sm">${checks.map(c=>`<li>${c[0]?'✅':'⬜'} ${c[1]}</li>`).join('')}</ul><p class="text-xs opacity-70 mt-3">Đây là kiểm tra tự động theo quy tắc, chưa thay thế giáo viên chấm ngữ pháp.</p></div>`;
+ if(ok>=6){store.set('writing',1);renderStamps()}};
+$('#sample-writing').onclick=()=>{const f=$('#writing-feedback');f.classList.remove('hidden');f.innerHTML=`<div class="card p-4"><p class="font-bold mb-1">Bài mẫu (${wc(DATA.writing.sample)} từ)</p><p>${esc(DATA.writing.sample)}</p></div>`};
+/* ============ Speaking (Speech Recognition) ============ */
+let si=0,rec=null,on=false;
+function loadSp(){const s=DATA.speaking[si];$('#sp-num').textContent=si+1;$('#sp-q').textContent=s.q;$('#sp-model').textContent=s.m;$('#sp-result').classList.add('hidden')}
+$('#sp-listen').onclick=()=>speak(DATA.speaking[si].q,.85);
+$('#sp-model-play').onclick=()=>speak(DATA.speaking[si].m,.85);
+$('#sp-next').onclick=()=>{si=(si+1)%DATA.speaking.length;loadSp()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){rec=new SR();rec.lang='en-US';rec.onresult=e=>{const t=e.results[0][0].transcript;$('#stt').textContent='"'+t+'"';evalSp(t)};
+ rec.onend=()=>{on=false;$('#rec').textContent='🎤 Bấm để nói';$('#rec-status').textContent='Bấm lại để thử lần nữa.'};
+ rec.onerror=e=>{$('#rec-status').textContent='Lỗi micro: '+e.error+'. Hãy cho phép quyền micro cho trang này.'}}
+$('#rec').onclick=()=>{if(!rec){alert('Trình duyệt không hỗ trợ nhận diện giọng nói. Hãy dùng Chrome hoặc Edge.');return}
+ if(on){rec.stop();return}on=true;rec.start();$('#rec').textContent='⏹ Đang nghe... bấm để dừng';$('#rec-status').textContent='Hãy nói bằng tiếng Anh.'};
+function evalSp(t){const s=DATA.speaking[si],low=t.toLowerCase(),hit=s.k.filter(k=>low.includes(k)),n=wc(t);
+ const conn=['because','however','although','but','so','also','and then'].filter(c=>new RegExp('\\b'+c+'\\b').test(low));
+ const good=hit.length>0&&n>=12;$('#sp-result').classList.remove('hidden');
+ $('#sp-eval').innerHTML=`<div class="fb ${good?'ok':'no'}"><strong>${good?'Tốt lắm!':'Thử lại nhé.'}</strong> Bạn nói ${n} từ${hit.length?', dùng từ khóa phù hợp: '+hit.join(', '):', chưa thấy từ khóa liên quan câu hỏi'}. ${n<12?'Ở trình độ B1, hãy nói 2–4 câu (ít nhất khoảng 12 từ). ':''}${conn.length?'Từ nối đã dùng: '+conn.join(', ')+'.':'Hãy thử dùng từ nối như because, however, although để câu trả lời mạch lạc hơn.'}</div>`;
+ if(good){store.set('speaking',1);renderStamps()}}
+/* ============ Init ============ */
+loadSp();renderStamps();
+show(Object.keys(SK).includes(location.hash.slice(1))?location.hash.slice(1):'listening');
+</script>
+</body>
+</html>
